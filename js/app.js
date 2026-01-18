@@ -471,7 +471,9 @@ async function __getOcrWorker(){
   }
 
   // Quellen: best_int ist oft kleiner; unpkg als Alternative zu jsDelivr.
+  const localBase = new URL("tessdata/", window.location.href).toString();
   const bases = [
+    localBase,
     'https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu@1.0.0/4.0.0_best_int',
     'https://unpkg.com/@tesseract.js-data/deu@1.0.0/4.0.0_best_int',
     'https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu@1.0.0/4.0.0',
@@ -489,7 +491,7 @@ async function __getOcrWorker(){
         const w = await __withTimeout(
           Tesseract.createWorker('deu', 1, {
             cacheMethod: 'none',
-            workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js',
+            workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/worker.min.js',
             corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5/',
             langPath: base,
             logger: (m) => {

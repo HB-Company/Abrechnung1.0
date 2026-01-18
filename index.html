@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#22c55e">
 
   <meta charset="UTF-8">
@@ -9,7 +8,7 @@
   <title>Abrechnungsprogramm</title>
 
   <!-- OCR -->
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
 
   <!-- PDF.js -->
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
@@ -180,17 +179,6 @@
 </div>
 
 </div>
-
-<!-- ================== SERVICE WORKER ================== -->
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("✅ PWA Service Worker aktiv"))
-      .catch(err => console.error("❌ SW Fehler", err));
-  });
-}
-</script>
 
 </body>
 </html>
